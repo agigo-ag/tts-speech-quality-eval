@@ -1,0 +1,53 @@
+# Download entry points for the six paper corpora.
+#
+# The canonical metadata (revisions, licenses, expected counts, confidence
+# rules) is corpora/registry.py. This file only records where each corpus comes
+# from and which command stages it; keep it short and let the registry win.
+corpora:
+  bvcc:
+    source: manual VoiceMOS 2022 main track
+    license: challenge terms
+    access: manual
+    command: "make prepare CORPORA=bvcc"
+    notes: Place the challenge release under data/raw/bvcc first.
+
+  somos:
+    source: manual SOMOS corpus
+    license: CC BY-NC-SA 4.0
+    access: manual
+    command: "make prepare CORPORA=somos"
+    notes: Place raw_scores_with_metadata and audios under data/raw/somos first.
+
+  singmos:
+    source: TangRain/SingMOS-Pro
+    revision: 9e83332dc481752ce17146ced86aa68da0bd84aa
+    license: CC BY 4.0
+    access: public
+    command: "make prepare CORPORA=singmos"
+
+  speechjudge:
+    source: RMSnow/SpeechJudge-Data
+    revision: 9adfa017dd88b450e437eba7c7a51538e3123a3f
+    license: CC BY-NC 4.0
+    access: gated
+    command: "make prepare CORPORA=speechjudge"
+    notes: Accept the terms on Hugging Face and run `hf auth login` first.
+
+  ttsarena:
+    source: typhoon-ai/tts_arena_resynthesized
+    revision: 7d335be4144d2afec77f948f1fbb0357b0b84ce5
+    license: not stated on the dataset card
+    access: public
+    command: "make prepare CORPORA=ttsarena"
+
+  ttshp:
+    source: datapointai/tts-human-preferences-large
+    revision: a26a3e138a286ea0486933eb2e1d5cbbd482da1a
+    license: CC BY 4.0
+    access: gated
+    command: "make prepare CORPORA=ttshp"
+    notes: Accept the terms on Hugging Face and run `hf auth login` first.
+
+backends:
+  command: "make backends"
+  notes: Pinned predictor repositories and weights; see scripts/fetch_models.sh.

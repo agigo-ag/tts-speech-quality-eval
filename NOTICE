@@ -1,0 +1,50 @@
+tts-speech-quality-eval
+Copyright 2026 The tts-speech-quality-eval authors
+
+Original code is Apache-2.0 (see LICENSE). Third-party software, model
+weights and datasets keep their own terms; the predictors and datasets used by
+the evaluator are listed below. No third-party weight, corpus audio or generated
+study audio is redistributed here.
+
+## Copyleft
+
+The optional `prosody-gpl` extra installs the GPL-3.0-or-later Praat bindings
+(parselmouth 0.4.7). Do not install it if you need the core under Apache-2.0 only.
+
+## Speech quality predictors
+
+| Predictor | Package / source | Version or pin | Checkpoint source | License |
+|---|---|---|---|---|
+| UTMOS (UTMOS22-strong) | `tarepan/SpeechMOS` via torch.hub | commit `ed25eacbfa42b99156c36ebec67a733b5dbb9b79` (tag `v1.2.0`) | downloaded by torch.hub on first use | MIT |
+| UTMOSv2 | `sarulab-speech/UTMOSv2` | commit `cc2700db57bb83ee13dc31ebe1b868c254e15d09` | downloaded by the package on first use | MIT |
+| NISQA | `gabrielmittag/NISQA` | commit `fe84f0f252abec382b24367d5b22498a7ce34dbb` | `weights/<model>.tar` in the checkout | code MIT; weights CC BY-NC-SA 4.0 |
+| DNSMOS P.835 / P.808, PLCMOS | `speechmos` | 0.0.1.1 | downloaded by the package on first use | no license declared on PyPI; Microsoft DNS/PLC challenge terms |
+| DNSMOS Pro | `fcumlin/DNSMOSPro` | commit `72f0fa4f71a41e70f12718be214665b1bf4fcbec` | `runs/{BVCC,NISQA,VCC2018}/model_best.pt` in the checkout | MIT |
+| SIGMOS | `microsoft/sig-Challenge` | commit `bf4525153b6ed998f19d9e79ff1fd00f55dec42b` | model directory in the checkout | MIT |
+| Distill-MOS | `distillmos` | 0.9.1 | downloaded by the package on first use | MIT |
+| WV-MOS | `wvmos` | 1.0 | downloaded by the package on first use | no license declared upstream; check the repository |
+| TorchAudio-SQUIM | `torchaudio` | 2.11 | downloaded by the torchaudio pipeline | BSD-2-Clause |
+| SCOREQ | `scoreq` | 1.0.1 | downloaded by the package on first use | MIT |
+| AudioBox-Aesthetics | `audiobox-aesthetics` | 0.0.4 | downloaded by the package on first use | CC BY 4.0 |
+
+Weights are downloaded into `backends/` or the package and Hugging Face
+caches and are never committed. The paper (arXiv:2609.13150) carries the
+citations.
+
+NISQA weights are non-commercial. They are downloaded by the user into
+`backends/` and are never committed or redistributed. The DNSMOS-family packages do not declare a license on PyPI;
+review the Microsoft DNS and PLC challenge terms before redistribution.
+
+## Datasets
+
+| Dataset | Source | Revision | License | Redistributed here? |
+|---|---|---|---|---|
+| TTS-HP | `datapointai/tts-human-preferences-large` | `a26a3e1` | CC BY 4.0 | no audio |
+| SingMOS-Pro | `TangRain/SingMOS-Pro` | `9e83332` | CC BY 4.0 | no audio |
+| SpeechJudge-Data | `RMSnow/SpeechJudge-Data` | `9adfa01` | CC BY-NC 4.0 | no audio |
+| TTS-Arena resynthesized | `typhoon-ai/tts_arena_resynthesized` | `7d335be` | not stated on the dataset card | no audio |
+| BVCC (VoiceMOS 2022) | challenge release | — | challenge terms | no audio |
+| SOMOS | SOMOS corpus | — | CC BY-NC-SA 4.0 | no audio |
+
+The released figures in `results/` are CC BY 4.0. They contain no audio and
+no transcript from the source corpora.

@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts-speech-quality-eval"
+version = "0.0.1"
+description = "Code and artifacts for 'The Limits of Reference-Free Speech Quality Metrics as Evaluators and Rewards on Modern Text-to-Speech' (arXiv:2609.13150)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Antonis Asonitis" },
+    { name = "Juan Pablo Zuluaga Gomez" },
+    { name = "Francesco Verdini" },
+    { name = "Aref Farhadipour" },
+    { name = "Marzieh Razavi" },
+    { name = "Pierre-Edouard Honnet" },
+    { name = "Vijeta Avijeet" },
+]
+keywords = [
+    "text-to-speech",
+    "speech quality assessment",
+    "MOS prediction",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.4",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+]
+
+[project.optional-dependencies]
+# Evaluator: corpus staging, the predictor battery, and the analysis stack.
+mos = [
+    "datasets>=4.5.0",
+    "huggingface_hub>=0.21",
+    "torch>=2.11,<2.12",
+    "torchaudio>=2.11,<2.12",
+    "pyloudnorm>=0.1.1",
+    # Imported indirectly by speechmos' ONNX DNSMOS/PLCMOS backends.
+    "onnxruntime>=1.18",
+    "scoreq==1.0.1",
+    "speechmos==0.0.1.1",
+    "gin-config>=0.5",
+    "distillmos==0.9.1",
+    "wvmos==1.0",
+    "audiobox-aesthetics==0.0.4",
+    "utmosv2 @ git+https://github.com/sarulab-speech/UTMOSv2.git@cc2700db57bb83ee13dc31ebe1b868c254e15d09",
+    "faster-whisper>=1.0",
+    "jiwer>=3.0",
+]
+# Praat bindings are GPL-3.0-or-later; keep them out of the Apache-2.0 core.
+prosody-gpl = [
+    "praat-parselmouth>=0.4.3",
+]
+dev = [
+    "ruff>=0.6",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2609.13150"
+Repository = "https://github.com/agigo-ag/tts-speech-quality-eval"
+
+[tool.setuptools.packages.find]
+include = [
+    "corpora*",
+    "eval*",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchaudio = [{ index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

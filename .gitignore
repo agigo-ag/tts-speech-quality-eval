@@ -1,0 +1,30 @@
+# Environment
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Staged data and predictor checkouts (rebuilt with the scripts in scripts/)
+data/*
+!data/README.md
+!data/sources.yaml
+backends/
+
+# Regenerated analysis outputs; the released figures under results/ are tracked
+results/*
+!results/*.pdf
+!results/*.png
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

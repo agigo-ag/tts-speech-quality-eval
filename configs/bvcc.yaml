@@ -1,0 +1,12 @@
+name: bvcc
+display: BVCC
+source: 'manual: VoiceMOS 2022 challenge main track (BVCC)'
+revision: null
+license: VoiceMOS 2022 challenge terms; audio is not redistributed
+access: manual
+target: mos
+expected_clips: 3400
+expected_pairs: 27800
+raw: data/raw/bvcc
+staged: data/bvcc
+notes: Needs main/DATA/sets, main/DATA/wav and main/secret_utt_mappings.txt.

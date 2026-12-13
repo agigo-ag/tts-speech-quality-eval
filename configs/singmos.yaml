@@ -1,0 +1,12 @@
+name: singmos
+display: SingMOS
+source: TangRain/SingMOS-Pro
+revision: 9e83332dc481752ce17146ced86aa68da0bd84aa
+license: CC BY 4.0
+access: none
+target: mos
+expected_clips: 7981
+expected_pairs: 37700
+raw: data/raw/singmos
+staged: data/singmos
+notes: Singing-voice naturalness MOS; the paper cites SingMOS-Pro (2025).

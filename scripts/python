@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Single-word interpreter wrapper for the Makefile and shell scripts.
+#
+# `make env-*` creates a uv-managed .venv at the repository root.  Prefer it so
+# the make targets see the pinned environment; otherwise fall back to python3.
+# Set PYTHON=/path/to/python (or PYTHON="uv run --no-sync python" is not valid,
+# because the scripts exec the value as a single token) to override.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [ -x "$root/.venv/bin/python" ]; then
+  exec "$root/.venv/bin/python" "$@"
+fi
+
+exec python3 "$@"

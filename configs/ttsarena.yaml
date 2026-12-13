@@ -1,0 +1,12 @@
+name: ttsarena
+display: TTS-Arena
+source: typhoon-ai/tts_arena_resynthesized
+revision: 7d335be4144d2afec77f948f1fbb0357b0b84ce5
+license: No license stated by the dataset card; audio is not redistributed
+access: none
+target: preference
+expected_clips: 10500
+expected_pairs: 5226
+raw: data/raw/ttsarena
+staged: data/ttsarena
+notes: Thai resynthesized Arena subset; clip_a is the human-chosen clip.

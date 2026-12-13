@@ -1,0 +1,12 @@
+name: ttshp
+display: TTS-HP
+source: datapointai/tts-human-preferences-large
+revision: a26a3e138a286ea0486933eb2e1d5cbbd482da1a
+license: CC BY 4.0
+access: auto
+target: preference
+expected_clips: 5400
+expected_pairs: 2700
+raw: data/raw/ttshp
+staged: data/ttshp
+notes: 15 forced-choice votes per pair; 4 models x 18 voices.

@@ -1,0 +1,12 @@
+name: somos
+display: SOMOS
+source: 'manual: SOMOS corpus'
+revision: null
+license: CC BY-NC-SA 4.0 (non-commercial); audio is not redistributed
+access: manual
+target: mos
+expected_clips: 20000
+expected_pairs: 89000
+raw: data/raw/somos
+staged: data/somos
+notes: Needs raw_scores_with_metadata/raw_scores_removed_excess_gt.tsv and audios/.

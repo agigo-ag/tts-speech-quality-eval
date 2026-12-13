@@ -1,0 +1,12 @@
+name: speechjudge
+display: SpeechJudge
+source: RMSnow/SpeechJudge-Data
+revision: 9adfa017dd88b450e437eba7c7a51538e3123a3f
+license: CC BY-NC 4.0 (non-commercial); audio is not redistributed
+access: auto
+target: preference
+expected_clips: 15300
+expected_pairs: 7600
+raw: data/raw/speechjudge
+staged: data/speechjudge
+notes: Counts are the paper's; the staged subset depends on the shard list.
